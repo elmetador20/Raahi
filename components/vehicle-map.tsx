@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { RefreshCw, Navigation, MapPin, Route } from "lucide-react"
 import { neon } from "@neondatabase/serverless"
+import "leaflet/dist/leaflet.css"
 
 const sql = neon(process.env.NEXT_PUBLIC_DATABASE_URL!)
 
@@ -125,7 +126,7 @@ export function VehicleMap() {
     import("leaflet").then((L) => {
       if (mapInstance.current) return // already initialized
 
-      const map = L.map(mapRef.current, {
+      const map = L.map(mapRef.current as HTMLElement, {
         center: [28.6139, 77.209],
         zoom: 11,
         zoomControl: true,
